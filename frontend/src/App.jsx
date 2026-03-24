@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+
 const words = [
   { id: 1, pl: "Jabłko", en: "apple" },
   { id: 2, pl: "Pies", en: "dog" },
