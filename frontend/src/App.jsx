@@ -1,20 +1,19 @@
-import { useState } from "react";
-
-
-const words = [
-  { id: 1, pl: "Jabłko", en: "apple" },
-  { id: 2, pl: "Pies", en: "dog" },
-  { id: 3, pl: "Słońce", en: "sun" },
-  { id: 4, pl: "Książka", en: "book" }
-];
+import { useState, useEffect } from "react";
 
 function App(){
   const [userAnswer, setUserAnswer] = useState("");
   const [result, setResult] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [words, setWords] = useState([]);
 
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/words")
+      .then((response) => response.json())
+      .then((data) => setWords(data));
+  }, []);
+  
   const checkAnswer = () => {
-    if (userAnswer.toLowerCase() === words[currentIndex].en){
+    if (userAnswer.toLowerCase() === words[currentIndex].tr.toLowerCase()){
       setUserAnswer("")
       
       let nextIndex;
@@ -29,6 +28,9 @@ function App(){
     }
   }
 
+  if (words.length === 0) {
+    return <div className="text-white text-center">Ładowanie słówek z serwera...</div>;
+  }
   return(
     <div className="min-h-screen bg-slate-900 flex items-center justify-center">
       <div className="bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-sm border border-slate-700 flex flex-col gap-6">
